@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donde Juanca – Recuperar contraseña</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="pagina-auth">
+    <div class="tarjeta-auth">
+
+      <img src="../img/logo.png" alt="Logo" class="logo-mini" />
+      <h2>Recuperar contraseña</h2>
+      <p class="descripcion-auth">
+        Ingresa tu correo electrónico o usuario registrado y te enviaremos
+        un código de verificación para restablecer tu contraseña.
+      </p>
+
+      <form id="formRecuperar" action="#">
+
+        <div class="campo-simple">
+          <label for="correo">Correo electrónico o usuario</label>
+          <input
+            type="text"
+            id="correo"
+            name="correo"
+            placeholder="admin@dondejuanca.com"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primario">📩 Enviar código de verificación</button>
+        <a href="../index.html" class="btn-secundario">← Volver al inicio de sesión</a>
+
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('formRecuperar').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const correo = document.getElementById('correo').value.trim();
+      if (!correo) {
+        alert('Por favor ingresa tu correo o usuario.');
+        return;
+      }
+      window.location.href = 'verificacion.html';
+    });
+  </script>
+
+</body>
+</html>

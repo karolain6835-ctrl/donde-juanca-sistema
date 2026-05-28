@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donde Juanca – ¡Acceso concedido!</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="pagina-auth">
+    <div class="tarjeta-auth">
+
+      <div class="icono-estado exito">✓</div>
+      <h2>¡Bienvenido de vuelta!</h2>
+      <p class="descripcion-auth">
+        Acceso concedido. Serás redirigido al sistema en
+        <strong><span id="cuenta">3</span> segundos</strong>.
+      </p>
+
+      <div class="alerta alerta-exito" style="text-align:left;">
+        <strong>👤 Usuario:</strong> Administrador<br />
+        <strong>🕐 Última sesión:</strong> 26 may 2026 – 8:42 PM<br />
+        <strong>📍 Acceso desde:</strong> Bogotá D.C., Colombia
+      </div>
+
+      <!-- En un proyecto real este enlace apunta al dashboard -->
+      <a href="../index.html" class="btn-primario" style="display:block; text-decoration:none; text-align:center; margin-top:0.5rem;">
+        🏠 Ir al sistema ahora
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    let n = 3;
+    const span = document.getElementById('cuenta');
+    const intervalo = setInterval(() => {
+      n--;
+      span.textContent = n;
+      if (n <= 0) {
+        clearInterval(intervalo);
+        // Aquí irá a dashboard.html cuando esté listo
+        window.location.href = '../index.html';
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>

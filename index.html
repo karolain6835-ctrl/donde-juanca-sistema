@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donde Juanca – Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="login-wrapper">
+
+    <!-- ── PANEL IZQUIERDO ── -->
+    <div class="panel-izquierdo">
+      <div class="panel-contenido">
+        <img src="img/logo.png" alt="Logo Donde Juanca" class="logo" />
+        <h1 class="marca">DONDE JUANCA</h1>
+        <p class="slogan">TRADICIÓN · AMIGOS · BUENOS MOMENTOS</p>
+        <hr class="divisor" />
+        <h2 class="bienvenida">Bienvenido de vuelta</h2>
+        <p class="bienvenida-sub">a donde todo comienza</p>
+        <p class="descripcion">
+          Inicia sesión para continuar administrando<br />
+          tu negocio de forma fácil y eficiente.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── PANEL DERECHO ── -->
+    <div class="panel-derecho">
+
+      <!-- Campanita notificaciones -->
+      <div class="notificacion">
+        <span class="campana">🔔</span>
+        <span class="badge-notif">1</span>
+      </div>
+
+      <div class="form-contenedor">
+        <div class="form-titulo">
+          <span class="icono-hoja">🌿</span>
+          <h2>Iniciar sesión</h2>
+        </div>
+        <p class="form-subtitulo">Ingresa tus credenciales para acceder al sistema</p>
+
+        <form action="#" method="post" id="formLogin">
+
+          <!-- Usuario -->
+          <div class="campo-grupo">
+            <label for="usuario">Usuario</label>
+            <div class="input-icono">
+              <span class="icono-campo">👤</span>
+              <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Ingresa tu usuario"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Contraseña -->
+          <div class="campo-grupo">
+            <label for="contrasena">Contraseña</label>
+            <div class="input-icono">
+              <span class="icono-campo">🔒</span>
+              <input
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                placeholder="Ingresa tu contraseña"
+                required
+              />
+              <button type="button" class="btn-ojo" onclick="togglePassword()" title="Mostrar contraseña">
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <!-- Recordarme + ¿Olvidaste? -->
+          <div class="fila-opciones">
+            <label class="check-label">
+              <input type="checkbox" name="recordarme" id="recordarme" />
+              <span>Recordarme</span>
+            </label>
+            <a href="pages/recuperar.html" class="link-olvidaste">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <!-- Botón principal -->
+          <button type="submit" class="btn-ingresar">
+            ➡ Ingresar al sistema
+          </button>
+
+          <p class="separador-texto"><span>o continúa con</span></p>
+
+          <!-- Acceso con código -->
+          <a href="pages/verificacion.html" class="btn-codigo">
+            🛡 Acceso con código
+          </a>
+
+        </form>
+      </div>
+
+      <!-- Footer del panel -->
+      <div class="panel-footer">
+        <div class="footer-item">
+          <span class="icono-footer">🛡</span>
+          <div>
+            <strong>Sistema seguro y confiable</strong>
+            <p>Tus datos están protegidos</p>
+          </div>
+        </div>
+        <div class="footer-item">
+          <span class="icono-footer">❓</span>
+          <div>
+            <strong>¿Necesitas ayuda?</strong>
+            <a href="#" class="link-soporte">Soporte técnico</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- fin panel-derecho -->
+  </div><!-- fin login-wrapper -->
+
+  <script>
+    function togglePassword() {
+      const campo = document.getElementById('contrasena');
+      campo.type = campo.type === 'password' ? 'text' : 'password';
+    }
+
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const usuario = document.getElementById('usuario').value.trim();
+      const contrasena = document.getElementById('contrasena').value.trim();
+
+      if (!usuario || !contrasena) {
+        alert('Por favor completa todos los campos.');
+        return;
+      }
+
+      // Simulación: redirige a pantalla de carga
+      window.location.href = 'pages/carga.html';
+    });
+  </script>
+
+</body>
+</html>

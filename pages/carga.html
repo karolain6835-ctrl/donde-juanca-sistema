@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donde Juanca – Validando acceso…</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="pagina-auth">
+    <div class="tarjeta-auth">
+
+      <img src="../img/logo.png" alt="Logo" class="logo-mini" />
+      <h2>Validando acceso</h2>
+      <p class="descripcion-auth">Por favor espera mientras verificamos tus credenciales.</p>
+
+      <div class="spinner-wrap">
+        <div class="spinner"></div>
+        <p class="spinner-texto" id="estadoTexto">Conectando con el sistema…</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const mensajes = [
+      'Conectando con el sistema…',
+      'Verificando credenciales…',
+      'Cargando permisos de usuario…',
+      '¡Acceso concedido! Redirigiendo…'
+    ];
+
+    let i = 0;
+    const texto = document.getElementById('estadoTexto');
+
+    const intervalo = setInterval(() => {
+      i++;
+      if (i < mensajes.length) {
+        texto.textContent = mensajes[i];
+      } else {
+        clearInterval(intervalo);
+        // Simulación: 30% de probabilidad de error para demo
+        const exito = Math.random() > 0.3;
+        window.location.href = exito ? 'exito.html' : 'error.html';
+      }
+    }, 900);
+  </script>
+
+</body>
+</html>
